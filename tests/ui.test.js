@@ -582,5 +582,22 @@ t('Trang đang tắt: không để lại câu cụt ở các trang còn bật', 
   assert.match(COMMON_JS, /closest\('\.consult-bar, \.sticky-cta, \.link-trang'\)/);
 });
 
+
+t('Số điện thoại: chỗ hiện ra, nút sao chép và lời nhắn Zalo trùng nhau', () => {
+  // Số nằm ở ba chỗ (chữ có dấu cách, data-copy không dấu cách, câu trong booking.js),
+  // sửa thiếu một chỗ là khách bấm "Sao chép" ra số khác số đang nhìn.
+  const html = PAGES['dat-lich.html'];
+  const hien = html.match(/<div class="k">Hotline · Zalo<\/div><div class="v">([\d ]+)<\/div>/);
+  assert.ok(hien, 'dat-lich.html không còn dòng Hotline · Zalo');
+  const so = hien[1].replace(/\s/g, '');
+  assert.match(so, /^0\d{9}$/, 'số điện thoại phải 10 chữ số, bắt đầu bằng 0: ' + so);
+  assert.ok(html.includes('data-copy="' + so + '"'),
+    'nút Sao chép đang gắn số khác số hiển thị (' + so + ')');
+  const zalo = read('assets/js/booking.js').match(/qua Zalo <b>([\d ]+)<\/b>/);
+  assert.ok(zalo, 'booking.js không còn câu nhắn Zalo kèm số');
+  assert.strictEqual(zalo[1].replace(/\s/g, ''), so,
+    'số trong booking.js lệch với số trên trang Đặt lịch');
+});
+
 console.log(`${pass} đạt, ${fail} lỗi`);
 process.exit(fail ? 1 : 0);
