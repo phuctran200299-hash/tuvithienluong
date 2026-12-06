@@ -323,8 +323,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--tl-gold-500); 
 .consult-bar p { font-size: 14px; color: var(--tl-muted); }
 
 .chart-toolbar {
-  display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
-  padding: 12px 14px; border: 1px solid var(--tl-line); border-radius: 12px; background: rgb(59 29 93 / .45);
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 12px 16px; align-items: center;
+  padding: 14px 16px; border: 1px solid var(--tl-line); border-radius: 12px; background: rgb(59 29 93 / .45);
+}
+.chart-toolbar .dv-toggle { justify-self: end; }
+@media (min-width: 640px) and (max-width: 899px) {
+  .chart-toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .chart-toolbar .year-switch { grid-column: 1 / -1; justify-content: center; }
+  .chart-toolbar .dv-toggle { justify-self: start; }
 }
 .year-switch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .icon-btn {
@@ -332,14 +338,18 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--tl-gold-500); 
   border: 1px solid var(--tl-line); background: transparent; color: var(--tl-gold-300);
 }
 .icon-btn:hover { background: rgb(201 165 107 / .12); border-color: var(--tl-gold-500); }
-.year-now { display: grid; text-align: center; min-width: 190px; line-height: 1.2; }
+.year-now { display: grid; text-align: center; min-width: 170px; line-height: 1.2; }
 .year-label { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--tl-gold-500); }
 .year-now strong { color: var(--tl-text); }
 #month-sel { width: auto; padding-block: 8px; }
 .dv-toggle { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--tl-muted); cursor: pointer; user-select: none; }
 .dv-toggle input { width: 16px; height: 16px; }
 .board.hide-dv .sao.dvs { display: none; }
-.toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.toolbar-actions {
+  grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  padding-top: 12px; border-top: 1px solid var(--tl-line);
+}
+.toolbar-actions .btn { justify-content: center; white-space: nowrap; }
 
 /* Khung ngà bọc lá số */
 .board-frame {
@@ -985,6 +995,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--tl-gold-500); 
   .year-now { min-width: 0; flex: 1; }
   #month-sel { width: 100%; min-width: 0; padding-block: 6px; font-size: 13.5px; }
   .dv-toggle { min-width: 0; font-size: 12.5px; line-height: 1.2; }
+  .chart-toolbar .dv-toggle { justify-self: start; }
+  .toolbar-actions { padding-top: 8px; }
   .toolbar-actions { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .toolbar-actions .btn { padding: 5px 2px; flex-direction: column; gap: 1px; font-size: 11px;
     border-radius: 10px; line-height: 1.2; text-align: center; }
